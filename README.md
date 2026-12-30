@@ -39,7 +39,7 @@ Butang **Kongsi lokasi** dalam panel bilik menghasilkan pautan ini. Pautan boleh
 | `js/pautan.js` | Pautan sekolah, tag pada bilik dan kawasan, kedudukan papan QR |
 | `icons/` | Ikon aplikasi: lencana sekolah dengan tulisan Virtual Campus |
 | `css/style.css` | Warna dan gaya butang |
-| `sw.js` | Naikkan `VERSI` (contoh `sktbt-v5`) setiap kali fail diubah supaya pengguna menerima versi baharu |
+| `sw.js` | Naikkan `VERSI` (contoh `sktbt-v6`) setiap kali fail diubah supaya pengguna menerima versi baharu |
 
 ## Pautan sekolah
 

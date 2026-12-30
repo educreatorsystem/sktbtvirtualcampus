@@ -1,5 +1,5 @@
 /* Service worker SKTBT Virtual Campus. Naikkan nombor VERSI setiap kali fail dikemas kini. */
-const VERSI = 'sktbt-v4';
+const VERSI = 'sktbt-v5';
 const FAIL = ['./', 'index.html', 'manifest.webmanifest', 'favicon.ico', 'css/style.css',
   'js/data.js', 'js/media.js', 'js/pautan.js', 'js/engine.js', 'js/model.js', 'js/people.js', 'js/map2d.js', 'js/app.js',
   'fonts/gemilang.woff', 'fonts/FiraSans-Regular.woff', 'fonts/FiraSans-Medium.woff', 'fonts/FiraSans-SemiBold.woff',

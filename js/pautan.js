@@ -35,7 +35,7 @@ window.SKTBT_PAUTAN = {
     'Bilik Guru Wanita': ['kurikulum', 'pentadbiran', 'jadual'], 'Bilik Guru Lelaki': ['kurikulum', 'pentadbiran', 'jadual'], 'Bilik Guru Perempuan J-QAF': ['kurikulum', 'jadual'], 'Bilik Guru PPKI': ['kurikulum', 'hem'],
     'Bilik Pengawas dan Disiplin': ['jsafe', 'hem'], 'Bilik Koko': ['koko'], 'Stor Sukan': ['koko'], 'Bilik Muzik': ['tempahan', 'koko'],
     'Bilik Tayang Studio': ['youtube', 'tiktok', 'tempahan'], 'PSS': ['tempahan', 'youtube', 'delima'], 'Galeri': ['lensa', 'facebook'], 'Bilik Bahasa': ['tempahan', 'kurikulum'],
-    'Bilik Pemulihan': ['kurikulum'], 'Bilik Tahun 6': ['jadual', 'delima'], 'Bilik SPBT': ['hem'],
+    'Bilik Pemulihan': ['kurikulum'], 'Bilik Peperiksaan': ['kurikulum'], 'Bilik Tahun 6': ['jadual', 'delima'], 'Bilik SPBT': ['hem'],
     'Dewan Muhammadi': ['tempahan', 'facebook'], 'Tiara Hall PPKI': ['tempahan', 'lensa'], 'Kelas PPKI': ['jadual', 'hem'], 'Bilik Darjah Prasekolah': ['facebook', 'delima'], 'Ruang Prasekolah': ['facebook'],
     'Bilik Sains 1': ['tempahan', 'kurikulum'], 'Bilik Sains 2': ['tempahan', 'kurikulum'], 'Bilik PSV': ['tempahan', 'lensa'], 'Bilik RBT': ['tempahan', 'delima'],
     'Kantin': ['hem'], 'Kafe': ['facebook'], 'Bilik Makan Guru': ['facebook'], 'Surau': ['hem', 'facebook'],

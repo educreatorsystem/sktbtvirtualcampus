@@ -34,7 +34,8 @@
         [2, 8.4, 16.8, 'kelas', ['2 Aurora', '5 Aurora']],
         [2, 16.8, 42, 'ppki', ['Tiara Hall PPKI'], { isi: 'dewan' }],
         [1, 0, 8.4, 'kelas', ['3 Alamanda', '6 Aurora']],
-        [1, 8.4, 16.8, 'khas', ['Bilik Pemulihan'], { isi: 'kelas' }],
+        [1, 8.4, 12.6, 'pejabat', ['Bilik Peperiksaan'], { isi: 'rak' }],
+        [1, 12.6, 16.8, 'khas', ['Bilik Pemulihan'], { isi: 'mesyuarat' }],
         [1, 16.8, 25.2, 'guru', ['Bilik Guru Lelaki']],
         [1, 25.2, 33.6, 'khas', ['Bilik Tahun 6'], { isi: 'kelas' }],
         [1, 33.6, 42, 'stor', ['Bilik SPBT'], { isi: 'rak' }]
@@ -80,8 +81,8 @@
     { id: 'sayap', nama: 'Sayap pengawas', aras: 2, bina: .45,
       frame: { ox: -24.2, oz: 15.4, ang: 0 }, L: 4.8, D: 8.4, cw: 0, flip: false,
       bilik: [
-        [1, 0, 4.8, 'stor', ['Stor'], { isi: 'rak' }],
-        [2, 0, 4.8, 'pejabat', ['Bilik Pengawas dan Disiplin'], { isi: 'meja' }]
+        [1, 0, 4.8, 'pejabat', ['Bilik Pengawas dan Disiplin'], { isi: 'meja' }],
+        [2, 0, 4.8, 'stor', ['Stor'], { isi: 'rak' }]
       ] },
     { id: 'dewan', nama: 'Blok Dewan Muhammadi dan PSS', aras: 2, bina: .75, lengkung: true, tanpaBumbung: true,
       frame: { ox: 15.3, oz: -16, ang: rad(180) }, L: 28.3, D: 12, cw: 2.2, flip: true, tanpaDindingBelakang: 1,
