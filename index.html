@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SKTBT Virtual Campus</title>
+<meta name="description" content="Kampus maya 2D dan 3D SK Taman Bukit Tiram, Ulu Tiram, Johor. Cari kelas, jelajah aras dan lihat keluasan kampus.">
+<meta name="theme-color" content="#23070D">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SKTBT Campus">
+<meta property="og:title" content="SKTBT Virtual Campus">
+<meta property="og:description" content="Kampus maya 2D dan 3D SK Taman Bukit Tiram.">
+<meta property="og:image" content="icons/icon-512.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="membina">
+<canvas id="gl" tabindex="0" aria-label="Model 3D kampus. Seret untuk memutar, roda tetikus untuk zum."></canvas>
+<div id="peta" hidden><canvas id="petaA"></canvas><canvas id="petaB" tabindex="0" aria-label="Peta 2D kampus. Seret untuk menggerakkan peta."></canvas></div>
+<div id="label" aria-hidden="true"></div>
+
+<header id="kepala" class="ui">
+  <div class="jenama">
+    <img src="assets/logo-kpm-jata.png" alt="Kementerian Pendidikan" class="kpm">
+    <img src="assets/logo-sktbt.png" alt="Lencana SK Taman Bukit Tiram" class="sk">
+    <div><h1><span>SKTBT Virtual Campus</span></h1><p>SK Taman Bukit Tiram, Pasir Gudang</p></div>
+  </div>
+  <div class="kanan">
+    <form id="cari" role="search" autocomplete="off"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/></svg><input id="q" type="search" placeholder="Cari bilik atau pautan" aria-label="Cari bilik, kawasan atau pautan"><ul id="hasil" hidden></ul></form>
+    <div class="suis" role="group" aria-label="Jenis paparan"><button id="b2d" type="button" aria-pressed="false">2D</button><button id="b3d" type="button" aria-pressed="true">3D</button></div>
+  </div>
+</header>
+
+<nav id="lif" class="ui" aria-label="Pilih aras">
+  <button type="button" data-aras="3" aria-pressed="false" aria-label="Aras 3">3</button>
+  <button type="button" data-aras="2" aria-pressed="false" aria-label="Aras 2">2</button>
+  <button type="button" data-aras="1" aria-pressed="false" aria-label="Aras 1">1</button>
+  <button type="button" data-aras="0" aria-pressed="true" class="semua">Semua</button>
+  <button type="button" id="pisah" aria-pressed="false" class="semua">Pisah aras</button>
+</nav>
+
+<div id="alat" class="ui">
+  <button type="button" id="kompas" aria-label="Kembali ke pandangan utama"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27"/><g id="jarum"><path class="u" d="M30 8l7 22H23z"/><path class="s" d="M30 52l-7-22h14z"/><text x="30" y="8" text-anchor="middle">U</text></g></svg></button>
+  <button type="button" id="tangan" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3l-3 3m3-3l3 3M12 21l-3-3m3 3l3-3M3 12l3-3m-3 3l3 3M21 12l-3-3m3 3l-3 3"/></svg><span>Geser</span></button>
+  <button type="button" id="zin" aria-label="Zum masuk"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button type="button" id="zut" aria-label="Zum keluar"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+  <div id="skala" hidden><i></i><span></span></div>
+</div>
+
+<aside id="panel" class="ui" hidden aria-live="polite"><button type="button" id="tutup" aria-label="Tutup panel"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="isi"></div></aside>
+
+<section id="kapsyen" class="ui" hidden aria-live="polite"><div><h2></h2><p></p><a hidden></a></div><div class="kawal"><button type="button" id="tprev" aria-label="Hentian sebelum"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span id="tno"></span><button type="button" id="tnext" aria-label="Hentian seterusnya"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" id="tstop">Tamat</button></div><i id="tbar"></i></section>
+
+<nav id="dok" class="ui" aria-label="Menu utama"><div class="rel">
+  <button type="button" data-a="lawatan"><svg viewBox="0 0 24 24"><path d="M4 19c4 0 3-7 8-7s4-7 8-7"/><circle cx="4" cy="19" r="1.8"/><circle cx="20" cy="5" r="1.8"/></svg><span>Lawatan</span></button>
+  <button type="button" data-a="pautan"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.700 0l3-3a4 4 0 00-5.700-5.700l-1.200 1.200M14 10a4 4 0 00-5.700 0l-3 3a4 4 0 005.700 5.700l1.200-1.200"/></svg><span>Pautan</span></button>
+  <button type="button" data-a="pj"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5l4.2 3-1.6 5H9.4l-1.6-5zM12 3.5v4M20 9.6l-3.8.9M17 19l-2.4-3.5M7 19l2.4-3.5M4 9.6l3.8.9"/></svg><span>Waktu PJ</span></button>
+  <button type="button" data-a="guru"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.4"/><path d="M12 8v6l-3.5 7M12 14l3.5 7M12 9.5l-4 3.2M12 9.5l3.6 2.4 1.9-1"/></svg><span>Ikut guru</span></button>
+  <button type="button" data-a="luas"><svg viewBox="0 0 24 24"><path d="M4 8l9-4 7 7-4 9-10-2z"/><path d="M4 8l12 12M13 4L6 18" stroke-dasharray="1.6 2.2"/></svg><span>Keluasan</span></button>
+  <button type="button" data-a="masa"><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 100 16z" fill="currentColor"/><circle cx="12" cy="12" r="8"/></svg><span id="nmasa">Pagi</span></button>
+  <button type="button" data-a="media"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="1"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor"/></svg><span>Media</span></button>
+  <button type="button" data-a="info"><svg viewBox="0 0 24 24"><path d="M12 3l7 2.6v6c0 4.6-3 7.8-7 9.4-4-1.600-7-4.800-7-9.400v-6z"/><path d="M12 10.500v5M12 7.600v.4"/></svg><span>Maklumat</span></button>
+  <button type="button" data-a="bina"><svg viewBox="0 0 24 24"><path d="M6 21V4h13M6 7l5-3M16 4v7M13.500 11h5v4h-5zM3.500 21h6"/></svg><span>Bina semula</span></button>
+</div></nav>
+
+<div id="muat">
+  <div class="tajuk"><div class="logo"><img src="assets/logo-kpm-jata.png" alt=""><img src="assets/logo-sktbt.png" alt=""></div><p class="nama"><span>SKTBT</span><span>Virtual Campus</span></p></div>
+  <div class="bawah"><div class="baris"><p id="fasa">Menyediakan tapak kampus</p><b id="pct">0%</b></div><div class="bar"><i id="bar"></i></div><button type="button" id="langkau">Langkau animasi</button></div>
+</div>
+<div id="notis" role="status" hidden></div>
+<noscript>Aplikasi ini memerlukan JavaScript.</noscript>
+<script>
+/* apabila versi baharu dipasang, muat semula sekali supaya semua fail daripada versi yang sama */
+if ('serviceWorker' in navigator && navigator.serviceWorker.controller) { var sudah = false; navigator.serviceWorker.addEventListener('controllerchange', function () { if (!sudah) { sudah = true; location.reload(); } }); }
+</script>
+<script src="js/data.js"></script>
+<script src="js/media.js"></script>
+<script src="js/pautan.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/model.js"></script>
+<script src="js/people.js"></script>
+<script src="js/map2d.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

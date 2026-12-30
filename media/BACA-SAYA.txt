@@ -1,0 +1,1 @@
+Letak gambar atau video sekolah di dalam folder ini, kemudian senaraikan dalam js/media.js.
